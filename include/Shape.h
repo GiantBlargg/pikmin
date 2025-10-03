@@ -30,8 +30,6 @@ struct DispList;
 struct PVWTevInfo;
 struct LFlareGroup;
 struct AnimFrameCacher;
-struct Joint;
-struct Joint::MatPoly;
 
 struct NBT {
 	Vector3f mNormal;   // _00
