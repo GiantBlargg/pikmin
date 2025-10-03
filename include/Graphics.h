@@ -146,11 +146,11 @@ struct Graphics {
 	virtual void setLight(Light*, int)                        = 0;                         // _34
 	virtual void clearBuffer(int, bool)                       = 0;                         // _38
 	virtual void setPerspective(Mtx, f32, f32, f32, f32, f32) = 0;                         // _3C
-	virtual void setOrthogonal(Mtx, RectArea&)                = 0;                         // _40
+	virtual void setOrthogonal(Mtx, const RectArea&)          = 0;                         // _40
 	virtual void setLightcam(LightCamera* cam) { mLightCam = cam; }                        // _44
-	virtual void setViewport(RectArea&)       = 0;                                         // _48
+	virtual void setViewport(const RectArea&) = 0;                                         // _48
 	virtual void setViewportOffset(RectArea&) = 0;                                         // _4C
-	virtual void setScissor(RectArea&)        = 0;                                         // _50
+	virtual void setScissor(const RectArea&)  = 0;                                         // _50
 	virtual void setBlendMode(u8 blendFactor, u8 zMode, u8 blendMode) { }                  // _54
 	virtual int setCullFront(int)                                                     = 0; // _58
 	virtual u8 setDepth(bool)                                                         = 0; // _5C
@@ -172,10 +172,10 @@ struct Graphics {
 	virtual void drawPoints(Vector3f*, int)                                           = 0; // _9C
 	virtual void drawOneTri(Vector3f*, Vector3f*, Vector2f*, int)                     = 0; // _A0
 	virtual void drawOneStrip(Vector3f*, Vector3f*, Vector2f*, int)                   = 0; // _A4
-	virtual void setColour(Colour&, bool)                                             = 0; // _A8
-	virtual void setAuxColour(Colour&)                                                = 0; // _AC
+	virtual void setColour(const Colour&, bool)                                       = 0; // _A8
+	virtual void setAuxColour(const Colour&)                                          = 0; // _AC
 	virtual void setPrimEnv(Colour* primColor, Colour* envColor)                      = 0; // _B0
-	virtual void setClearColour(Colour&)                                              = 0; // _B4
+	virtual void setClearColour(const Colour&)                                        = 0; // _B4
 	virtual void setFog(bool)                                                         = 0; // _B8
 	virtual void setFog(bool, Colour&, f32, f32, f32)                                 = 0; // _BC
 	virtual void setMatHandler(MaterialHandler* handler)                                   // _C0
@@ -221,10 +221,10 @@ struct DGXGraphics : public Graphics {
 	virtual void setLight(Light*, int);                                                // _34
 	virtual void clearBuffer(int, bool);                                               // _38
 	virtual void setPerspective(Mtx, f32, f32, f32, f32, f32);                         // _3C
-	virtual void setOrthogonal(Mtx, RectArea&);                                        // _40
-	virtual void setViewport(RectArea&);                                               // _48
+	virtual void setOrthogonal(Mtx, const RectArea&);                                  // _40
+	virtual void setViewport(const RectArea&);                                         // _48
 	virtual void setViewportOffset(RectArea&);                                         // _4C
-	virtual void setScissor(RectArea&);                                                // _50
+	virtual void setScissor(const RectArea&);                                          // _50
 	virtual void setBlendMode(u8, u8, u8);                                             // _54
 	virtual int setCullFront(int);                                                     // _58
 	virtual u8 setDepth(bool);                                                         // _5C
@@ -245,10 +245,10 @@ struct DGXGraphics : public Graphics {
 	virtual void drawLine(Vector3f&, Vector3f&);                                       // _98
 	virtual void drawPoints(Vector3f*, int);                                           // _9C
 	virtual void drawOneTri(Vector3f*, Vector3f*, Vector2f*, int);                     // _A0
-	virtual void setColour(Colour&, bool);                                             // _A8
-	virtual void setAuxColour(Colour&);                                                // _AC
+	virtual void setColour(const Colour&, bool);                                       // _A8
+	virtual void setAuxColour(const Colour&);                                          // _AC
 	virtual void setPrimEnv(Colour*, Colour*);                                         // _B0
-	virtual void setClearColour(Colour&);                                              // _B4
+	virtual void setClearColour(const Colour&);                                        // _B4
 	virtual void setFog(bool);                                                         // _B8
 	virtual void setFog(bool, Colour&, f32, f32, f32);                                 // _BC
 	virtual void setMaterial(Material*, bool);                                         // _C4

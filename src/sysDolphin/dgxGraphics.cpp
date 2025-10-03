@@ -815,7 +815,7 @@ void DGXGraphics::setPerspective(Mtx mtx, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5
  * Address:	80048A30
  * Size:	00019C
  */
-void DGXGraphics::setOrthogonal(Mtx mtx, RectArea& bounds)
+void DGXGraphics::setOrthogonal(Mtx mtx, const RectArea& bounds)
 {
 #if defined(VERSION_PIKIDEMO) || defined(VERSION_GPIP01_00)
 	C_MTXOrtho(mtx, bounds.mMinY, bounds.mMaxY, bounds.mMinX, bounds.mMaxX, 0.0f, -1.0f);
@@ -841,7 +841,7 @@ void DGXGraphics::setOrthogonal(Mtx mtx, RectArea& bounds)
  * Address:	80048BCC
  * Size:	00003C
  */
-void DGXGraphics::setScissor(RectArea& bounds)
+void DGXGraphics::setScissor(const RectArea& bounds)
 {
 	GXSetScissor(bounds.mMinX, bounds.mMinY, bounds.width(), bounds.height());
 }
@@ -851,7 +851,7 @@ void DGXGraphics::setScissor(RectArea& bounds)
  * Address:	80048C08
  * Size:	000098
  */
-void DGXGraphics::setViewport(RectArea& bounds)
+void DGXGraphics::setViewport(const RectArea& bounds)
 {
 	GXSetViewport(bounds.mMinX, bounds.mMinY, bounds.width(), bounds.height(), 0.0f, 1.0f);
 }
@@ -1443,7 +1443,7 @@ void DGXGraphics::drawMeshes(Camera&, Shape* shape)
  * Address:	8004A12C
  * Size:	00009C
  */
-void DGXGraphics::setColour(Colour& color, bool set)
+void DGXGraphics::setColour(const Colour& color, bool set)
 {
 	mPrimaryColour = color;
 	if (set) {
@@ -1465,7 +1465,7 @@ void DGXGraphics::setColour(Colour& color, bool set)
  * Address:	8004A1C8
  * Size:	00000C
  */
-void DGXGraphics::setAuxColour(Colour& color)
+void DGXGraphics::setAuxColour(const Colour& color)
 {
 	mAuxiliaryColour = color;
 }
@@ -1490,7 +1490,7 @@ void DGXGraphics::setPrimEnv(Colour* col1, Colour* col2)
  * Address:	8004A234
  * Size:	00000C
  */
-void DGXGraphics::setClearColour(Colour& color)
+void DGXGraphics::setClearColour(const Colour& color)
 {
 	mBufferClearColour = color;
 }

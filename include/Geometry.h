@@ -52,8 +52,8 @@ struct RectArea {
 		mMaxY = maxY;
 	}
 
-	int width() { return mMaxX - mMinX; }
-	int height() { return mMaxY - mMinY; }
+	int width() const { return mMaxX - mMinX; }
+	int height() const { return mMaxY - mMinY; }
 
 	// other DLL inlines to do:
 	bool pointInside(int, int);
